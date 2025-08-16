@@ -1,11 +1,25 @@
+/* --- Modern UI Theme --- */
+:root {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #242424;
+    --bg-tertiary: #333333;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0a0;
+    --accent-primary: #007bff;
+    --accent-primary-hover: #0056b3;
+    --accent-secondary: #28a745;
+    --accent-danger: #c0392b;
+    --border-color: #444;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --border-radius: 6px;
+}
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #121212; /* Dark background */
-    color: #e0e0e0; /* Light text */
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     margin: 0;
     padding: 20px;
-    display: flex;
-    justify-content: center;
 }
 
 .container {
@@ -13,14 +27,15 @@ body {
     max-width: 1400px; /* Increased max-width for desktop */
     background-color: #1e1e1e; /* Slightly lighter dark for the container */
     padding: 30px;
-    border-radius: 8px;
+    border-radius: var(--border-radius);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    margin: 0 auto; /* Center the container */
 }
 
 h1, h2 {
     color: #ffffff;
-    border-bottom: 2px solid #333; /* Darker border */
     padding-bottom: 10px;
+    font-weight: 600;
 }
 
 #transaction-details-form, #add-item-form {
@@ -44,43 +59,69 @@ label {
 
 input, select {
     padding: 10px;
-    border: 1px solid #444;
-    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
     font-size: 1rem;
-    background-color: #2c2c2c;
-    color: #e0e0e0;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
 }
 
 button {
     padding: 10px 20px;
-    background-color: #007bff; /* A vibrant blue */
+    background-color: var(--accent-primary);
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--border-radius);
     cursor: pointer;
     font-size: 1rem;
+    font-weight: 500;
     align-self: flex-end;
     transition: background-color 0.3s;
 }
 
 button:hover {
-    background-color: #0056b3;
+    background-color: var(--accent-primary-hover);
+}
+
+.button-secondary {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    background-color: #5a6268; /* A neutral grey */
+    align-self: initial; /* Reset align-self from generic button style */
+    border: none;
+    border-radius: var(--border-radius);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     margin-top: 20px;
 }
 
 th, td {
     text-align: left;
     padding: 12px;
-    border-bottom: 1px solid #333; /* Darker border for table rows */
+    border-bottom: 1px solid var(--border-color);
 }
 
 th {
-    background-color: #2c2c2c; /* Darker header for the table */
+    background-color: var(--bg-secondary);
+    font-weight: 600;
+}
+
+tr:hover td {
+    background-color: var(--bg-tertiary);
 }
 
 .total-revenue {
@@ -116,10 +157,10 @@ th {
 
 .product-management {
     background-color: #2c2c2c;
-    padding: 20px;
-    border-radius: 8px;
+    padding: 25px;
+    border-radius: var(--border-radius);
     margin-bottom: 40px;
-    border: 1px solid #333;
+    border: 1px solid var(--border-color);
 }
 
 .collapsible-header {
@@ -153,41 +194,79 @@ th {
 .checkbox-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 20px;
+    gap: 8px;
     background-color: #1e1e1e;
     padding: 15px;
-    border-radius: 4px;
-    border: 1px solid #444;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
 }
 
-.checkbox-group label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    font-weight: normal;
-    margin-bottom: 0;
-}
-
-/* We are replacing the ul with a table */
-#product-table {
-    /* This selector is now just for specificity if needed, */
-    /* but the generic 'table' styles will apply correctly. */
-}
-
-#product-table td.product-tags {
-    background-color: #3e3e3e;
-    /* display: flex was causing alignment issues with other columns */
-}
+/* No styles needed here, tags are styled directly */
 
 #product-table .tag {
-    background-color: #4f4f4f;
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 0.8rem;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
     display: inline-block; /* Allows margin and padding */
     margin: 2px; /* Replaces the flex gap */
 }
+
+/* --- Modern Size Chip Styles --- */
+.checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 16px; /* Pill shape */
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    overflow: hidden; /* Important for rounded corners on children */
+    transition: all 0.2s ease;
+    margin: 0; /* Reset margin */
+}
+
+.checkbox-item:hover {
+    border-color: #888;
+}
+
+.checkbox-item input[type="checkbox"] {
+    display: none; /* Hide the actual checkbox */
+}
+
+.checkbox-item label {
+    padding: 6px 12px;
+    cursor: pointer;
+    margin-bottom: 0; /* Override defaults */
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.checkbox-item input[type="checkbox"]:checked + label {
+    background-color: var(--accent-primary);
+    color: white;
+}
+
+.checkbox-item--all strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+.checkbox-item--all:hover {
+    border-color: var(--accent-primary);
+}
+
+.add-size-form,
+.add-color-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+.add-size-form input,
+.add-color-form input {
+    flex-grow: 1;
+}
+/* --- End Size Chip Styles --- */
 
 /* New style for table scrolling on mobile */
 .table-wrapper {
@@ -195,18 +274,57 @@ th {
 }
 
 .delete-product-btn {
-    background-color: #c0392b; /* A slightly different red */
-    line-height: 20px;
+    background-color: var(--accent-danger);
+}
+
+.edit-product-btn {
+    background-color: #6c757d; /* A neutral grey */
+}
+
+.product-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.delete-size-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    align-self: stretch;
+    border-left: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.delete-color-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    align-self: stretch;
+    border-left: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.input-with-button {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.input-with-button input {
+    flex-grow: 1;
 }
 
 .toggle-icon {
     font-size: 1.8rem;
     font-weight: 500;
-    transition: transform 0.3s ease-out;
-}
-
-.collapsible-header.collapsed .toggle-icon {
-    transform: rotate(135deg);
 }
 
 .collapsible-content {
@@ -221,10 +339,9 @@ th {
 }
 .transaction-section {
     background-color: #1e1e1e;
-    border: 1px solid #333;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: var(--border-radius);
 }
 
 .transaction-section h2 {
@@ -235,7 +352,7 @@ th {
     margin-top: 30px;
     margin-bottom: 15px;
     padding-bottom: 5px;
-    border-bottom: 1px solid #444;
+    border-bottom: 1px solid var(--border-color);
 }
 
 #current-order-table {
@@ -255,24 +372,37 @@ th {
 }
 
 #save-transaction-btn {
-    background-color: #28a745;
+    background-color: var(--accent-secondary);
 }
 
 #save-transaction-btn:hover {
-    background-color: #218838;
+    background-color: #218838; /* Darker green */
 }
 
 .chart-container {
-    margin-top: 40px;
-    padding: 20px;
+    padding: 25px;
     background-color: #2c2c2c;
-    border-radius: 8px;
-    border: 1px solid #333;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
 }
 
 .chart-container h2 {
     margin-top: 0;
     border-bottom: 1px solid #444;
+}
+
+/* --- Main Layout Grid --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 40px; /* Space between columns */
+    align-items: start; /* Align items to the top of their grid cell */
+}
+
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Space between items within a column */
 }
 
 /* --- Responsive Design --- */
@@ -317,4 +447,96 @@ th {
     .total-revenue {
         text-align: left;
     }
+}
+
+/* Responsive layout for wider screens */
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 1fr; /* Stack to a single column on tablets and smaller */
+    }
+}
+
+.transaction-item-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.transaction-item-list li {
+    padding: 2px 0;
+    color: var(--text-secondary);
+}
+
+/* --- Modal Styles --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background-color: var(--bg-secondary);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 700px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    transform: translateY(-50px);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.visible .modal {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    padding: 0;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.modal-footer button {
+    align-self: auto; /* Override default button alignment */
 }
